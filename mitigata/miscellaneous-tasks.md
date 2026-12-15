@@ -83,9 +83,9 @@ Built in collaboration with a teammate.
 - **What it is:** an org's **assets and inventory context**, imported via several integrations such as **ManageEngine, Azure, CrowdStrike** and others.
 - **Pipeline:** entities are retrieved from all integrations and stored in **MongoDB**; a **reconciler** then picks them up and stores them in a **graph database (ArcadeDB)**.
 - **Purpose:** map the **relationships and context between all devices and assets**, which helps **triage alerts better** using asset context.
-- My part vs my teammate's: [GAP]
-- Reconciler design (merging the same asset from multiple integrations, matching keys, conflict rules, schedule): [GAP]
-- Graph model (node and edge types, example queries): [GAP]
+- **My part:** helped build the **data fetching via the integrations**. [GAP] which integrations specifically?
+- **Reconciler:** decides whether records from different integrations are the same asset using **specific identifiers such as MAC address, domain, etc.** [GAP] optional: conflict rules, schedule
+- **Graph model:** nodes include **devices, users and networks**, with edges for their relationships. [GAP] optional: edge types
 - How alerts use the context, scale, timeline, impact: [GAP]
 
 ## 7. Other tasks
