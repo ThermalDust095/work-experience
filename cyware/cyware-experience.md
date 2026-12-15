@@ -10,7 +10,7 @@
 - **Location:** Bengaluru, India
 - **Product:** CSAP (Cyware Situational Awareness Platform)
 - **Modules:** Alerts module (the product's most important module), Threat Defender Library (TDL)
-- **Reporting to:** [GAP] (optional)
+- **Reporting to:** Prabhu Ganesan
 
 ## Context
 First industry role. CSAP is a Django-based cybersecurity product. My job was to own automation for whole features end to end so the team relied less on manual QA.
