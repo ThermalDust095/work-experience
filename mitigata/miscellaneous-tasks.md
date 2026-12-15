@@ -20,7 +20,7 @@ From resume: engineered a Kafka-based asynchronous pipeline for bulk client data
 - **Large files:** read as a **stream** and written to S3 **chunk by chunk**, never holding more than a fixed threshold in memory, so 1 GB files don't affect application memory.
 - Tech stack: Kafka, S3, Google Drive integration, AI service (Python, Claude via AWS Bedrock)
 - Timeline / ownership / team: [GAP]
-- Results: used for roughly 1-2 orgs so far (approximate, exact count unknown, so avoid quoting a number). [GAP] time saved vs manual migration
+- Results: used for roughly 1-2 orgs so far (approximate, exact count unknown, so avoid quoting a number). **Impact:** the internal team used to take **up to 3 weeks** per migration, uploading everything manually; with this tool it takes about **2 days**.
 
 ## 2. SSL Security Scanner
 From resume: built with **Python, AWS Lambda and Shell Scripting** plus open-source security tools, to automate domain SSL assessments: certificate trust chains, Root CA confidence, encryption algorithms, hashing standards and other indicators, producing actionable risk reports.
@@ -42,5 +42,5 @@ From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrat
 - Anything else (bug fixes, infra, reviews, mentoring, on-call): [GAP]
 
 ## Resume bullets (current, from resume)
-- Kafka pipeline: see the section 1 summary above.
+- Built an admin-portal GRC migration pipeline using Kafka, S3 and AI analysis (Claude on AWS Bedrock) that streams up to 300 files per client (up to 1 GB each) and suggests subcontrols for policies and evidences, cutting an org's migration from up to 3 weeks of manual upload to about 2 days.
 - SSL scanner and threat analysis workflow: see sections 2 and 3.
