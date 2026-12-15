@@ -37,7 +37,8 @@ Java, Spring Boot, MongoDB, caching, REST APIs, API token auth, Python AI servic
 - Orgs can bring their existing registers in without reformatting them, thanks to AI column detection
 - ~4-5 orgs actively use it
 - External APIs passed internal VAPT testing
-- [GAP] optional: number of imports, time saved vs manual entry
+- Risk Register is a core part of compliance audit workflows for client orgs.
+- Import counts and time saved are unknown, so don't quote numbers for them on a resume.
 
 ## Challenges and how I handled them
 - **Arbitrary org-specific columns in a fixed schema:** solved with a per-risk dynamic key-value field and a per-register list of custom field names.
