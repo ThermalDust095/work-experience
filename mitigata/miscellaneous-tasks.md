@@ -47,10 +47,11 @@ From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrat
   - Each tool has its **own path**, with a **second agent per tool** that corrects syntactic errors and ensures the tool output is valid **JSON**. This was built **before LLMs were reliably good at structured output**.
 - Tech: FastAPI, Celery, MongoDB, n8n (prototype), Gemini
 - Note: this one used **Gemini**, not Claude on Bedrock.
-- Celery task design (queues, retries, timeouts): [GAP]
-- How phishing emails enter the system (upload, mailbox, API) and what the final report contains: [GAP]
+- **Celery:** handles many jobs running at the same time. A single job takes nearly **2 minutes** because the ANY.RUN sandbox takes about 2 minutes, so Celery queues the tasks properly.
+- **Email ingestion, two ways:** (1) a user connects their **Gmail account by giving subscription consent**; (2) manually uploading an **.eml file**.
+- Final report contents: [GAP]
 - Timeline / ownership / team: [GAP]
-- Impact (triage time saved, emails processed, SOC feedback): [GAP]
+- **Impact:** phishing triage time dropped from **~20 minutes to ~5 minutes**. I designed it by consulting the SOC team on which tools they run an email through to decide whether it is malicious.
 
 ## 4. Other tasks
 - Git workflow and cross-team collaboration across microservices (from resume): [GAP]
@@ -59,4 +60,4 @@ From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrat
 ## Resume bullets (current, from resume)
 - Built an admin-portal GRC migration pipeline using Kafka, S3 and AI analysis (Claude on AWS Bedrock) that streams up to 300 files per client (up to 1 GB each) and suggests subcontrols for policies and evidences, cutting an org's migration from up to 3 weeks of manual upload to about 2 days.
 - Prototyped a fifth scan type, an SSL security scanner, as a serverless AWS Lambda function (Python) that analyses a domain's certificate trust chain, root CA confidence, supported encryption algorithms and covered subdomains, returning results to the Java service via callback so it scales without queue orchestration.
-- Built an agentic AI phishing-triage tool for the SOC team (FastAPI, Celery, MongoDB, Gemini) that gathers intel from AbuseIPDB, VirusTotal and ANY.RUN, with a validation agent per tool to guarantee well-formed JSON, and generates threat reports.
+- Built an agentic AI phishing-triage tool for the SOC team (FastAPI, Celery, MongoDB, Gemini) that gathers intel from AbuseIPDB, VirusTotal and ANY.RUN, with a validation agent per tool to guarantee well-formed JSON, and generates threat reports, cutting triage from about 20 minutes to 5.
