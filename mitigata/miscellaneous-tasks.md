@@ -63,8 +63,8 @@ Collaborated with a colleague (SDE-2) and an AI engineer to build this feature.
 - **Feeds:** Feodo, a custom Mitigata TAXII feed, AlienVault, and a few others.
 - **Expiry:** old indicators expire based on IOC type.
 - **Dedup at DB level:** if a feed returns an IOC value that already exists, we factor in its attributes and **add the feed as an extra provider without overwriting**. Implemented as a **complex MongoDB upsert query**.
-- Scale (indicators per run, feeds per tenant): [GAP]
-- Scheduling (cron/Celery/other) and failure handling of fetches: [GAP]
+- **Scale:** **3.5 million+ (35 lakh+) indicators in production**; volume depends on the feed.
+- **Scheduling:** feeds are fetched **every hour**; a **failed fetch is recorded**. [GAP] optional: retry behaviour
 - **Hunt mechanics:** **AI generates queries per connector** (CrowdStrike, Sentinel, Splunk). Queries run over a **user-chosen time window, up to 90 days**. On an IOC hit, the **exact log is retrieved** to show where the IOC occurred.
 - **Relationship to Hypothesis hunting:** a separate feature that extends this same module.
 - Timeline / impact: [GAP]
@@ -75,7 +75,8 @@ Collaborated with a colleague (SDE-2) and an AI engineer to build this feature.
 - **Storage and size:** zips are stored in **S3**; an export can approach **1 GB**.
 - **Async processing:** handled through a **Kafka queue** with producer and consumer both in **Java Spring Boot**, as asynchronous jobs.
 - **Why:** auditors need to see all policies and evidences in bulk.
-- Delivery (download link, email, notification?), timeline: [GAP]
+- **Delivery:** in the UI the auditor sees **live progress of the export job** and **downloads the zip when done**.
+- Timeline: [GAP]
 
 ## 6. Other tasks
 - Git workflow and cross-team collaboration across microservices (from resume): [GAP]
