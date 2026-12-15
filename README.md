@@ -10,5 +10,6 @@ Detailed notes on my work experience, used as source material for resumes, cover
 - [TPRM (third-party risk management)](mitigata/tprm.md)
 - [Risk Register](mitigata/risk-register.md)
 - [Hypothesis hunting feature](mitigata/hypothesis-hunting.md)
+- [Notification service](mitigata/notification-service.md)
 
 Sections marked **[GAP]** still need details.
