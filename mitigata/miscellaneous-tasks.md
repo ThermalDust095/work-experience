@@ -24,11 +24,17 @@ From resume: engineered a Kafka-based asynchronous pipeline for bulk client data
 
 ## 2. SSL Security Scanner
 From resume: built with **Python, AWS Lambda and Shell Scripting** plus open-source security tools, to automate domain SSL assessments: certificate trust chains, Root CA confidence, encryption algorithms, hashing standards and other indicators, producing actionable risk reports.
-- Why it was needed / who uses it: [GAP]
-- Open-source tools used: [GAP]
-- Lambda design (trigger, timeouts, concurrency, output storage): [GAP]
-- How the risk report and scoring work: [GAP]
-- Timeline / ownership / results: [GAP]
+- **What it is:** a **proof of concept** I conducted. The application already ran **4 types of security scans**; this would be a **5th scan type**.
+- **What it checks (all retrieved via Python libraries):**
+  - the domain's **SSL certificate** and its **root CA and the confidence** in it
+  - **all encryption algorithms** the domain supports
+  - **all subdomains** covered by the certificate
+- **Architecture:** built as an **AWS Lambda function invoked via an API endpoint**; results are **delivered to the Java service via callback**. This let it **scale without queues or complex orchestration**.
+- Tech: Python, AWS Lambda, shell scripting, open-source security tools
+- Which open-source tools/libraries: [GAP]
+- Risk report and scoring (how findings become an actionable report): [GAP]
+- Outcome (did the POC ship, what was decided?): [GAP]
+- Timeline / ownership: [GAP]
 
 ## 3. Agentic AI threat analysis workflow (phishing reports)
 From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrate URL intelligence collection from sources like **AbuseIPDB**, run sandbox analysis via **ANY.RUN**, and use ML/LLM summarisation to generate phishing threat reports.
@@ -43,4 +49,5 @@ From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrat
 
 ## Resume bullets (current, from resume)
 - Built an admin-portal GRC migration pipeline using Kafka, S3 and AI analysis (Claude on AWS Bedrock) that streams up to 300 files per client (up to 1 GB each) and suggests subcontrols for policies and evidences, cutting an org's migration from up to 3 weeks of manual upload to about 2 days.
-- SSL scanner and threat analysis workflow: see sections 2 and 3.
+- Prototyped a fifth scan type, an SSL security scanner, as a serverless AWS Lambda function (Python) that analyses a domain's certificate trust chain, root CA confidence, supported encryption algorithms and covered subdomains, returning results to the Java service via callback so it scales without queue orchestration.
+- Threat analysis workflow: see section 3.
