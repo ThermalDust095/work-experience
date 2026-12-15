@@ -7,12 +7,19 @@ Common context: Mitigata (Bengaluru), SDE-1, Sept 2025 to present.
 
 ## 1. Kafka-based async pipeline for bulk client data migration and AI analysis
 From resume: engineered a Kafka-based asynchronous pipeline for bulk client data migration and ML/AI analysis, handling up to **300 files per client**, with individual files as large as **1 GB**, decoupling ingestion from resource-intensive AI workloads.
-- Why it was needed: [GAP]
+- **What it is:** part of Mitigata's **GRC** product. I helped build an **admin portal feature for migrating a new org from another GRC platform (e.g. Scrut)**.
+- **Flow:**
+  1. The org's GRC data (evidences, policies, etc.) is uploaded in a **specific structure in Google Drive**.
+  2. The application pulls it, **saves files to S3** and **creates the matching entities** in the platform.
+  3. The platform runs **AI analysis on the policies and evidences** to **suggest subcontrols** each should attach to.
+- **Why Kafka:** AI analysis over **hundreds of policies and evidences** per org is heavy, so jobs go through a **Kafka queue** and are processed at a controlled rate without overloading the AI service. Ingestion is decoupled from AI processing.
+- Scale: up to 300 files per client, individual files up to 1 GB (from resume).
 - Design (topics, consumers, partitions, retries, dead-letter handling, backpressure): [GAP]
-- File handling for 1 GB files (streaming, chunking, storage, e.g. S3): [GAP]
-- Tech stack: Kafka, [GAP]
+- File handling for 1 GB files (streaming, chunking, S3 multipart): [GAP]
+- Tech stack: Kafka, S3, Google Drive integration, AI service (Python, Claude via Bedrock?) [GAP] confirm
+- Migration progress/status tracking and failure handling: [GAP]
 - Timeline / ownership / team: [GAP]
-- Challenges and results: [GAP]
+- Challenges and results (orgs migrated, time saved vs manual migration): [GAP]
 
 ## 2. SSL Security Scanner
 From resume: built with **Python, AWS Lambda and Shell Scripting** plus open-source security tools, to automate domain SSL assessments: certificate trust chains, Root CA confidence, encryption algorithms, hashing standards and other indicators, producing actionable risk reports.
