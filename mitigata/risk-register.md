@@ -18,7 +18,7 @@ Lets organizations identify, assess, assign, mitigate and track risks through th
 - **Multiple risk registers** per organization.
 - **Risk lifecycle:** identify, assess, assign, mitigate, track (from resume). [GAP] statuses? owners and due dates? notifications?
 - **AI-assisted import:** an org can upload any Excel sheet or attachment as its existing risk register; AI identifies the columns that don't map to the standard schema, and those are added as **custom columns** matching the org's own register.
-- **External APIs:** exposed the Risk Register APIs externally and built an **external API token authentication flow** for the first time. Tested by Mitigata's internal **VAPT team** to ensure no malicious usage.
+- **External APIs:** exposed the Risk Register APIs externally and built an **external API token authentication flow** for the first time. The external API controller has **strict per-organization rate limiting** to prevent brute-force attacks, and was tested by Mitigata's internal **VAPT team** to ensure no malicious usage.
 - Mostly CRUD otherwise.
 
 ## Architecture and design
@@ -26,7 +26,7 @@ Lets organizations identify, assess, assign, mitigate and track risks through th
 - REST APIs, design patterns and structured data access (from resume) [GAP] which patterns?
 - **Caching** for heavy dashboard APIs and for loading the risk register matrix.
 - **Custom columns:** each risk holds a **dynamic dictionary field of key-value pairs** for custom data; the risk register document holds an **array of all custom field names**.
-- **AI import:** same Python AI service and Claude on Bedrock as TPRM; the user confirms the detected columns before import. [GAP] confirm sync vs async
+- **AI import:** same Python AI service and Claude on Bedrock as TPRM; the user confirms the detected columns before import. The import call is **synchronous**.
 - **Hardening:** the backend is resilient against invalid entities and rule-breaking requests, with **strict typing** maintained throughout.
 
 ## Tech stack
@@ -45,7 +45,7 @@ Java, Spring Boot, MongoDB, caching, REST APIs, API token auth, Python AI servic
 
 ## Resume bullets (draft)
 - Solo-built a Risk Register module in Java Spring Boot and MongoDB in two weeks, replacing a bare-bones version, with org-configurable 5x5 risk matrices, inherent and residual risk scoring, multiple registers per organization and full risk lifecycle tracking.
-- Built an external API token authentication flow for the module's APIs, with strict validation and typing, and had it cleared by the internal VAPT team.
+- Built an external API token authentication flow for the module's APIs, with strict per-org rate limiting against brute force, strict validation and typing, and had it cleared by the internal VAPT team.
 - Added AI-assisted import that reads any uploaded Excel sheet or attachment, detects org-specific columns and maps them to custom fields, so organizations can migrate existing registers without reformatting.
 
 ## Interview stories (STAR)
