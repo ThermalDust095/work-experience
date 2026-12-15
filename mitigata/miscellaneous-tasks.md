@@ -78,7 +78,17 @@ Collaborated with a colleague (SDE-2) and an AI engineer to build this feature.
 - **Delivery:** in the UI the auditor sees **live progress of the export job** and **downloads the zip when done**.
 - Timeline: [GAP]
 
-## 6. Other tasks
+## 6. Asset Inventory Context
+Built in collaboration with a teammate.
+- **What it is:** an org's **assets and inventory context**, imported via several integrations such as **ManageEngine, Azure, CrowdStrike** and others.
+- **Pipeline:** entities are retrieved from all integrations and stored in **MongoDB**; a **reconciler** then picks them up and stores them in a **graph database (ArcadeDB)**.
+- **Purpose:** map the **relationships and context between all devices and assets**, which helps **triage alerts better** using asset context.
+- My part vs my teammate's: [GAP]
+- Reconciler design (merging the same asset from multiple integrations, matching keys, conflict rules, schedule): [GAP]
+- Graph model (node and edge types, example queries): [GAP]
+- How alerts use the context, scale, timeline, impact: [GAP]
+
+## 7. Other tasks
 - Git workflow and cross-team collaboration across microservices (from resume): [GAP]
 - Anything else (bug fixes, infra, reviews, mentoring, on-call): [GAP]
 
@@ -86,4 +96,5 @@ Collaborated with a colleague (SDE-2) and an AI engineer to build this feature.
 - Built an admin-portal GRC migration pipeline using Kafka, S3 and AI analysis (Claude on AWS Bedrock) that streams up to 300 files per client (up to 1 GB each) and suggests subcontrols for policies and evidences, cutting an org's migration from up to 3 weeks of manual upload to about 2 days.
 - Prototyped a fifth scan type, an SSL security scanner, as a serverless AWS Lambda function (Python) that analyses a domain's certificate trust chain, root CA confidence, supported encryption algorithms and covered subdomains, returning results to the Java service via callback so it scales without queue orchestration.
 - Built threat-intel indicator hunting across CrowdStrike, Sentinel and Splunk (FastAPI, Java) with per-tenant feeds and checkpointed ingestion (with a colleague), and a streaming zip export of all org files for GRC audits that keeps memory bounded.
+- Helped build asset inventory context: entities imported from ManageEngine, Azure, CrowdStrike and more into MongoDB, reconciled into an ArcadeDB graph of asset relationships to improve alert triage.
 - Built an agentic AI phishing-triage tool for the SOC team (FastAPI, Celery, MongoDB, Gemini) that gathers intel from AbuseIPDB, VirusTotal and ANY.RUN, with a validation agent per tool to guarantee well-formed JSON, and generates threat reports, cutting triage from about 20 minutes to 5.
