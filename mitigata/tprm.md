@@ -8,7 +8,7 @@
 - **Project:** Architected and revamped the company's whole TPRM platform. One of my first major tasks at Mitigata.
 - **Scale:** 4,000+ vendors, ~20 client organizations, ~50 real-time users
 - **Timeline:** [GAP] when did it start and ship? How long?
-- **Team:** [GAP] how many engineers? Your ownership vs others (backend owner? sole architect?)
+- **Team:** I was the **solo architect** of the platform; one other engineer worked on the AI service and one on backend.
 
 ## Context
 TPRM lets an organization onboard its vendors, send them security/risk questionnaires, review the answers and get a risk picture of each vendor. The old TPRM was bare-bones with very few features. I revamped it completely, both to raise code quality and to add the new features below.
@@ -32,10 +32,10 @@ TPRM lets an organization onboard its vendors, send them security/risk questionn
 ## Architecture and design
 - **Core service:** Java Spring Boot, MongoDB, Redis
 - **AI work offloaded** to a separate **Python microservice** (questionnaire generation from contracts, vendor summary reports)
-- Contributed to a **priority queue in the AI service** [GAP] what got priority over what?
+- Contributed to a **priority queue in the AI service**: **user-blocking AI features** (where a user is waiting, e.g. generating a questionnaire) are processed ahead of background jobs.
 - **Single Responsibility Principle at the service level:** the flow is split into focused services, e.g. a **template service**, **vendor management service**, **questionnaire service**, **assessment service**, and so on, each owning one concern.
 - **Redis:** caching for dashboard APIs, and storing OTP values for the vendor portal login.
-- **Cron jobs:** several scheduled jobs across TPRM [GAP] what did they do (reminders for pending questionnaires? expiring cycles? polling AI jobs?)
+- **Cron jobs:** several scheduled jobs across TPRM, e.g. **expiring questionnaires** past their deadline.
 
 ### Async AI pipeline (hardest part)
 Questionnaire data across an assessment can be very dense, so AI summarisation runs as a guarded async job:
@@ -49,7 +49,7 @@ Questionnaire data across an assessment can be very dense, so AI summarisation r
 - Microservices and modular REST APIs and data models (from resume)
 
 ## Tech stack
-Java, Spring Boot, MongoDB, Redis, Python (AI microservice), LLMs [GAP] which model/provider? REST APIs
+Java, Spring Boot, MongoDB, Redis, Python (AI microservice), Claude via AWS Bedrock, REST APIs
 
 ## Impact and results
 - Supports **4,000+ vendors** across **~20 client organizations**, with **~50 real-time users**
@@ -61,9 +61,9 @@ Java, Spring Boot, MongoDB, Redis, Python (AI microservice), LLMs [GAP] which mo
 - **Partial-failure Excel imports:** valid rows import, failed rows are retained for later resolution rather than failing the whole upload.
 
 ## Resume bullets (draft)
-- Architected and rebuilt Mitigata's Third-Party Risk Management platform in Java Spring Boot, MongoDB and Redis, serving 4,000+ vendors across enterprise clients, covering vendor onboarding, a configurable questionnaire builder, assessment cycles and a review workflow.
+- As solo architect, rebuilt Mitigata's Third-Party Risk Management platform in Java Spring Boot, MongoDB and Redis, serving 4,000+ vendors across enterprise clients, covering vendor onboarding, a configurable questionnaire builder, assessment cycles and a review workflow.
 - Built a secure vendor portal with email OTP authentication, role-based section assignment, per-question clarification threads and notifications.
-- Designed an asynchronous AI pipeline with a Python microservice that generates questionnaires from vendor contracts and summarises vendor risk, using paginated data fetching, a priority queue, job timeouts and a callback-with-polling fallback for reliable processing of dense assessment data.
+- Designed an asynchronous AI pipeline with a Python microservice that generates questionnaires from vendor contracts and summarises vendor risk with Claude on AWS Bedrock, using paginated data fetching, a priority queue for user-blocking requests, job timeouts and a callback-with-polling fallback for reliable processing of dense assessment data.
 - Designed bulk vendor Excel import that imports valid rows and retains failed rows for later resolution.
 
 ## Interview stories (STAR)
