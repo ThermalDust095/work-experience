@@ -54,24 +54,28 @@ From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrat
 - **Impact:** phishing triage time dropped from **~20 minutes to ~5 minutes**. I designed it by consulting the SOC team on which tools they run an email through to decide whether it is malicious.
 
 ## 4. Threat Intel Indicators-based Hunting
-Collaborated with a colleague to build this feature.
+Collaborated with a colleague (SDE-2) and an AI engineer to build this feature.
 - **Core:** ingest threat **indicators from multiple feeds**, driven by each **tenant's settings**.
 - **Checkpointing:** stores a checkpoint to know when indicators were last fetched, so each run fetches only new ones.
 - **Hunting:** using the large ingested indicator list, **hunt for those indicators in the customer's systems via SIEM/EDR tools such as CrowdStrike, Microsoft Sentinel and Splunk**.
 - Tech: **FastAPI (Python) and Java**
-- My part vs my colleague's part: [GAP]
-- Feed types and sources, indicator types: [GAP]
-- Scale (indicators per run, feeds per tenant), dedup, expiry: [GAP]
-- Scheduling (cron/Celery/other) and failure handling: [GAP]
-- How hunts are triggered and results/alerts surfaced: [GAP]
-- Relationship to the Hypothesis hunting feature: [GAP]
+- **Split of work:** I worked mainly on **indicator ingestion**, **deduplication across feeds**, and **confidence-based scoring** that weighs the reliability of multiple feeds. A colleague (SDE-2) helped on the same, and an **AI engineer built the hunt-side mechanics**. I helped a little on both sides.
+- **Feeds:** Feodo, a custom Mitigata TAXII feed, AlienVault, and a few others.
+- **Expiry:** old indicators expire based on IOC type.
+- **Dedup at DB level:** if a feed returns an IOC value that already exists, we factor in its attributes and **add the feed as an extra provider without overwriting**. Implemented as a **complex MongoDB upsert query**.
+- Scale (indicators per run, feeds per tenant): [GAP]
+- Scheduling (cron/Celery/other) and failure handling of fetches: [GAP]
+- **Hunt mechanics:** **AI generates queries per connector** (CrowdStrike, Sentinel, Splunk). Queries run over a **user-chosen time window, up to 90 days**. On an IOC hit, the **exact log is retrieved** to show where the IOC occurred.
+- **Relationship to Hypothesis hunting:** a separate feature that extends this same module.
 - Timeline / impact: [GAP]
 
 ## 5. GRC audit-based file export
 - Built a feature to retrieve **all files of an organisation as a single zip**, for audits.
 - **Memory-safe design:** a **smart read stream piped into a zip write stream**, so memory is never overused regardless of total size.
-- Storage source (S3?), size and file counts it handles, delivery (download, link, email): [GAP]
-- Why it was needed (auditor requests?), timeline, impact: [GAP]
+- **Storage and size:** zips are stored in **S3**; an export can approach **1 GB**.
+- **Async processing:** handled through a **Kafka queue** with producer and consumer both in **Java Spring Boot**, as asynchronous jobs.
+- **Why:** auditors need to see all policies and evidences in bulk.
+- Delivery (download link, email, notification?), timeline: [GAP]
 
 ## 6. Other tasks
 - Git workflow and cross-team collaboration across microservices (from resume): [GAP]
