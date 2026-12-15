@@ -10,7 +10,7 @@
 - **Scale:** ~4-5 orgs actively using it
 
 ## Context
-Lets organizations identify, assess, assign, mitigate and track risks through their lifecycle. It was a revamp of a bare-bones version. [GAP] What did orgs use before (Excel sheets)?
+Lets organizations identify, assess, assign, mitigate and track risks through their lifecycle. It was a revamp of a bare-bones version. A risk register is a well-known feature in competitors' products, so building a solid one closed a competitive gap for Mitigata's own software.
 
 ## Features
 - **Customizable 5x5 risk matrix:** each org builds its own matrix; risks are plotted across it. Likelihood x impact. [GAP] Can orgs rename levels, colours, score thresholds?
