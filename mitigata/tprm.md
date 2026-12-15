@@ -1,17 +1,17 @@
 # Mitigata: TPRM (Third-Party Risk Management) platform
 
-> Status: filled from resume + Akhil's notes (15 Dec 2026). **[GAP]** = still open.
+> Status: mostly complete (15 Dec 2026). **[GAP]** = still open, mostly optional.
 
 ## Overview
 - **Company:** Mitigata (Bengaluru)
 - **Role:** SDE-1 (Sept 2025 to present)
 - **Project:** Architected and revamped the company's whole TPRM platform. One of my first major tasks at Mitigata.
-- **Scale:** 4,000+ vendors across multiple enterprise organizations
+- **Scale:** 4,000+ vendors, ~20 client organizations, ~50 real-time users
 - **Timeline:** [GAP] when did it start and ship? How long?
 - **Team:** [GAP] how many engineers? Your ownership vs others (backend owner? sole architect?)
 
 ## Context
-TPRM lets an organization onboard its vendors, send them security/risk questionnaires, review the answers and get a risk picture of each vendor. [GAP] What was wrong with the old TPRM that required a revamp (monolith? hard to extend? missing features? performance)?
+TPRM lets an organization onboard its vendors, send them security/risk questionnaires, review the answers and get a risk picture of each vendor. The old TPRM was bare-bones with very few features. I revamped it completely, both to raise code quality and to add the new features below.
 
 ## Feature map (end-to-end flow)
 1. **Vendor management:** create and manage vendors per organization.
@@ -32,9 +32,19 @@ TPRM lets an organization onboard its vendors, send them security/risk questionn
 ## Architecture and design
 - **Core service:** Java Spring Boot, MongoDB, Redis
 - **AI work offloaded** to a separate **Python microservice** (questionnaire generation from contracts, vendor summary reports)
-- Contributed to a **priority queue in the AI service** [GAP] what was prioritised and why (e.g. interactive generation ahead of background summaries)? How did Spring Boot talk to it (REST, Kafka, Celery)?
-- Built with good design patterns and **[GAP] single responsibility principle / chain of responsibility pattern?** Which patterns and where (e.g. chain of responsibility for Excel row validation, strategy/factory for question types, state machine for questionnaire status)?
-- **Redis** used for [GAP] caching? OTP storage and expiry? rate limiting? notifications?
+- Contributed to a **priority queue in the AI service** [GAP] what got priority over what?
+- **Single Responsibility Principle at the service level:** the flow is split into focused services, e.g. a **template service**, **vendor management service**, **questionnaire service**, **assessment service**, and so on, each owning one concern.
+- **Redis:** caching for dashboard APIs, and storing OTP values for the vendor portal login.
+- **Cron jobs:** several scheduled jobs across TPRM [GAP] what did they do (reminders for pending questionnaires? expiring cycles? polling AI jobs?)
+
+### Async AI pipeline (hardest part)
+Questionnaire data across an assessment can be very dense, so AI summarisation runs as a guarded async job:
+1. Spring Boot **initiates** the AI job.
+2. The Python AI service **fetches the questionnaire data in pages** rather than in one huge payload.
+3. The job is **queued** (with the priority queue) and has a **time threshold**: if it runs past it, it **fails automatically** instead of hanging.
+4. While the job runs, **business rules are enforced** on the core side, e.g. **blocking creation of new assessments** for that vendor/cycle so data doesn't change underneath it.
+5. On completion the AI service sends a **callback** with the results.
+6. If the callback never arrives, the core service **falls back to polling** the AI service regularly, so no job is left stuck.
 - Questionnaire lifecycle states: [GAP] e.g. Draft -> Shared -> In progress -> Under review -> Completed
 - Microservices and modular REST APIs and data models (from resume)
 
@@ -42,20 +52,29 @@ TPRM lets an organization onboard its vendors, send them security/risk questionn
 Java, Spring Boot, MongoDB, Redis, Python (AI microservice), LLMs [GAP] which model/provider? REST APIs
 
 ## Impact and results
-- Supports **4,000+ vendors** across multiple enterprise orgs
-- [GAP] number of client orgs, questionnaires sent, time saved vs manual assessments, AI generation time, anything customers said
+- Supports **4,000+ vendors** across **~20 client organizations**, with **~50 real-time users**
+- Replaced a bare-bones TPRM with a full-featured, modular platform
+- [GAP] (optional) time saved vs manual assessments, AI job durations, timeline from start to ship
 
 ## Challenges and how I handled them
-- [GAP] e.g. large Excel uploads and partial failure, designing a flexible questionnaire schema in Mongo, securing the external vendor portal, long-running AI jobs
+- **Dense AI workloads:** multiple questionnaires produce large payloads. Solved with paginated fetching, a queued job with a hard time limit, business-rule locks during processing, and callback plus polling fallback for reliability.
+- **Partial-failure Excel imports:** valid rows import, failed rows are retained for later resolution rather than failing the whole upload.
 
 ## Resume bullets (draft)
 - Architected and rebuilt Mitigata's Third-Party Risk Management platform in Java Spring Boot, MongoDB and Redis, serving 4,000+ vendors across enterprise clients, covering vendor onboarding, a configurable questionnaire builder, assessment cycles and a review workflow.
 - Built a secure vendor portal with email OTP authentication, role-based section assignment, per-question clarification threads and notifications.
-- Integrated a Python AI microservice to generate questionnaires from vendor contracts and produce vendor risk summaries asynchronously, and contributed a priority queue to schedule AI workloads.
+- Designed an asynchronous AI pipeline with a Python microservice that generates questionnaires from vendor contracts and summarises vendor risk, using paginated data fetching, a priority queue, job timeouts and a callback-with-polling fallback for reliable processing of dense assessment data.
 - Designed bulk vendor Excel import that imports valid rows and retains failed rows for later resolution.
 
 ## Interview stories (STAR)
-- **Situation:** [GAP]
-- **Task:** [GAP]
-- **Action:** [GAP]
-- **Result:** [GAP]
+### Reliable AI summaries over dense data
+- **Situation:** Vendor summary reports needed AI analysis over many dense questionnaires, too large and slow for a synchronous call.
+- **Task:** Make the AI summary reliable without blocking users or corrupting data.
+- **Action:** Built an async flow: Spring Boot starts the job; the Python AI service pulls data page by page; jobs are queued with a time limit and auto-fail past it; new assessments are blocked while a job runs; results return by callback, with periodic polling as a fallback if the callback is lost.
+- **Result:** Summaries complete reliably without stuck jobs. [GAP] (optional) typical job size or duration
+
+### Revamping a bare-bones TPRM
+- **Situation:** The existing TPRM had very few features and poor code quality.
+- **Task:** Rebuild it as a full platform as one of my first major tasks.
+- **Action:** Split the domain into single-responsibility services (templates, vendors, questionnaires, assessments), added the builder, vendor portal, review threads, assessment cycles and AI integration, with Redis caching and cron jobs.
+- **Result:** Platform now serves ~20 orgs, ~50 real-time users and 4,000+ vendors.
