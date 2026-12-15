@@ -14,12 +14,13 @@ From resume: engineered a Kafka-based asynchronous pipeline for bulk client data
   3. The platform runs **AI analysis on the policies and evidences** to **suggest subcontrols** each should attach to.
 - **Why Kafka:** AI analysis over **hundreds of policies and evidences** per org is heavy, so jobs go through a **Kafka queue** and are processed at a controlled rate without overloading the AI service. Ingestion is decoupled from AI processing.
 - Scale: up to 300 files per client, individual files up to 1 GB (from resume).
-- Design (topics, consumers, partitions, retries, dead-letter handling, backpressure): [GAP]
-- File handling for 1 GB files (streaming, chunking, S3 multipart): [GAP]
+- **Kafka setup:** one topic, one producer, one consumer.
+- **Result handling:** the AI service reports success or failure via a **callback**; a job is treated as **failed if it exceeds a time limit**.
+- **Progress:** the admin can see **progress per migration**.
+- **Large files:** read as a **stream** and written to S3 **chunk by chunk**, never holding more than a fixed threshold in memory, so 1 GB files don't affect application memory.
 - Tech stack: Kafka, S3, Google Drive integration, AI service (Python, Claude via Bedrock?) [GAP] confirm
-- Migration progress/status tracking and failure handling: [GAP]
 - Timeline / ownership / team: [GAP]
-- Challenges and results (orgs migrated, time saved vs manual migration): [GAP]
+- Results: used for roughly 1-2 orgs so far (approximate, exact count unknown, so avoid quoting a number). [GAP] time saved vs manual migration
 
 ## 2. SSL Security Scanner
 From resume: built with **Python, AWS Lambda and Shell Scripting** plus open-source security tools, to automate domain SSL assessments: certificate trust chains, Root CA confidence, encryption algorithms, hashing standards and other indicators, producing actionable risk reports.
