@@ -7,7 +7,7 @@
 - **Role:** SDE-1 (Sept 2025 to present)
 - **Project:** Architected and revamped the company's whole TPRM platform. One of my first major tasks at Mitigata.
 - **Scale:** 4,000+ vendors, ~20 client organizations, ~50 real-time users
-- **Timeline:** [GAP] when did it start and ship? How long?
+- **Timeline:** about 2 months, Dec 2025 to Feb 2026
 - **Team:** I was the **solo architect** of the platform; one other engineer worked on the AI service and one on backend.
 
 ## Context
@@ -55,7 +55,8 @@ Java, Spring Boot, MongoDB, Redis, Python (AI microservice), Claude via AWS Bedr
 - Supports **4,000+ vendors** across **~20 client organizations**, with **~50 real-time users**
 - Replaced a bare-bones TPRM with a full-featured, modular platform
 - **Before:** client orgs ran vendor assessments by sending Google Forms ad hoc, with responses stored in an unstructured way. **After:** every vendor, questionnaire, answer, clarification and report is captured in one structured system.
-- [GAP] (optional) timeline from start to ship, AI job durations
+- Designed and shipped in about 2 months (Dec 2025 to Feb 2026)
+- [GAP] (optional) AI job durations
 
 ## Challenges and how I handled them
 - **Dense AI workloads:** multiple questionnaires produce large payloads. Solved with paginated fetching, a queued job with a hard time limit, business-rule locks during processing, and callback plus polling fallback for reliability.
