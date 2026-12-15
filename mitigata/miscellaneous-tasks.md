@@ -53,11 +53,32 @@ From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrat
 - Timeline / ownership / team: [GAP]
 - **Impact:** phishing triage time dropped from **~20 minutes to ~5 minutes**. I designed it by consulting the SOC team on which tools they run an email through to decide whether it is malicious.
 
-## 4. Other tasks
+## 4. Threat Intel Indicators-based Hunting
+Collaborated with a colleague to build this feature.
+- **Core:** ingest threat **indicators from multiple feeds**, driven by each **tenant's settings**.
+- **Checkpointing:** stores a checkpoint to know when indicators were last fetched, so each run fetches only new ones.
+- **Hunting:** using the large ingested indicator list, **hunt for those indicators in the customer's systems via SIEM/EDR tools such as CrowdStrike, Microsoft Sentinel and Splunk**.
+- Tech: **FastAPI (Python) and Java**
+- My part vs my colleague's part: [GAP]
+- Feed types and sources, indicator types: [GAP]
+- Scale (indicators per run, feeds per tenant), dedup, expiry: [GAP]
+- Scheduling (cron/Celery/other) and failure handling: [GAP]
+- How hunts are triggered and results/alerts surfaced: [GAP]
+- Relationship to the Hypothesis hunting feature: [GAP]
+- Timeline / impact: [GAP]
+
+## 5. GRC audit-based file export
+- Built a feature to retrieve **all files of an organisation as a single zip**, for audits.
+- **Memory-safe design:** a **smart read stream piped into a zip write stream**, so memory is never overused regardless of total size.
+- Storage source (S3?), size and file counts it handles, delivery (download, link, email): [GAP]
+- Why it was needed (auditor requests?), timeline, impact: [GAP]
+
+## 6. Other tasks
 - Git workflow and cross-team collaboration across microservices (from resume): [GAP]
 - Anything else (bug fixes, infra, reviews, mentoring, on-call): [GAP]
 
 ## Resume bullets (current, from resume)
 - Built an admin-portal GRC migration pipeline using Kafka, S3 and AI analysis (Claude on AWS Bedrock) that streams up to 300 files per client (up to 1 GB each) and suggests subcontrols for policies and evidences, cutting an org's migration from up to 3 weeks of manual upload to about 2 days.
 - Prototyped a fifth scan type, an SSL security scanner, as a serverless AWS Lambda function (Python) that analyses a domain's certificate trust chain, root CA confidence, supported encryption algorithms and covered subdomains, returning results to the Java service via callback so it scales without queue orchestration.
+- Built threat-intel indicator hunting across CrowdStrike, Sentinel and Splunk (FastAPI, Java) with per-tenant feeds and checkpointed ingestion (with a colleague), and a streaming zip export of all org files for GRC audits that keeps memory bounded.
 - Built an agentic AI phishing-triage tool for the SOC team (FastAPI, Celery, MongoDB, Gemini) that gathers intel from AbuseIPDB, VirusTotal and ANY.RUN, with a validation agent per tool to guarantee well-formed JSON, and generates threat reports, cutting triage from about 20 minutes to 5.
