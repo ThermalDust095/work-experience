@@ -31,9 +31,9 @@ From resume: built with **Python, AWS Lambda and Shell Scripting** plus open-sou
   - **all subdomains** covered by the certificate
 - **Architecture:** built as an **AWS Lambda function invoked via an API endpoint**; results are **delivered to the Java service via callback**. This let it **scale without queues or complex orchestration**.
 - Tech: Python, AWS Lambda, shell scripting, open-source security tools
-- Which open-source tools/libraries: [GAP]
-- Risk report and scoring (how findings become an actionable report): [GAP]
-- Outcome (did the POC ship, what was decided?): [GAP]
+- **Tools:** the open-source **testssl** tool plus a few small Python libraries.
+- **Scoring:** a scoring algorithm rates the domain's safety from its **root CA's confidence** and its **encryption methods**. [GAP] optional: weights/thresholds
+- **Outcome:** the POC was **de-prioritised later** (a product priority call, not a technical failure). Frame it as a validated proof of concept on resumes and in interviews.
 - Timeline / ownership: [GAP]
 
 ## 3. Agentic AI threat analysis workflow (phishing reports)
