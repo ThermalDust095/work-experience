@@ -18,7 +18,7 @@ From resume: engineered a Kafka-based asynchronous pipeline for bulk client data
 - **Result handling:** the AI service reports success or failure via a **callback**; a job is treated as **failed if it exceeds a time limit**.
 - **Progress:** the admin can see **progress per migration**.
 - **Large files:** read as a **stream** and written to S3 **chunk by chunk**, never holding more than a fixed threshold in memory, so 1 GB files don't affect application memory.
-- Tech stack: Kafka, S3, Google Drive integration, AI service (Python, Claude via Bedrock?) [GAP] confirm
+- Tech stack: Kafka, S3, Google Drive integration, AI service (Python, Claude via AWS Bedrock)
 - Timeline / ownership / team: [GAP]
 - Results: used for roughly 1-2 orgs so far (approximate, exact count unknown, so avoid quoting a number). [GAP] time saved vs manual migration
 
@@ -33,7 +33,7 @@ From resume: built with **Python, AWS Lambda and Shell Scripting** plus open-sou
 ## 3. Agentic AI threat analysis workflow (phishing reports)
 From resume: built with **FastAPI, Celery and MongoDB**; backend APIs orchestrate URL intelligence collection from sources like **AbuseIPDB**, run sandbox analysis via **ANY.RUN**, and use ML/LLM summarisation to generate phishing threat reports.
 - Why it was needed / who uses it: [GAP]
-- Agent design (steps, tools, decisions, LLM = Claude via Bedrock?): [GAP]
+- Agent design (steps, tools, decisions, LLM = Claude via AWS Bedrock): [GAP]
 - Celery task design (queues, retries, timeouts): [GAP]
 - Timeline / ownership / results: [GAP]
 
