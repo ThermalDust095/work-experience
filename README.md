@@ -13,3 +13,5 @@ Detailed notes on my work experience, used as source material for resumes, cover
 - [Notification service](mitigata/notification-service.md)
 
 Sections marked **[GAP]** still need details.
+
+Source of truth for resumes, applications and tailored bragdoc content: these files.
